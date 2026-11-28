@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple AST Visualizer</title>
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Compiler Pipeline Visualizer</h1>
+      <p>A step-by-step breakdown of how raw code is transformed into structured data.</p>
+    </header>
+
+    <section class="input-section">
+      <label for="sourceCode">Input Source Code:</label>
+      <textarea id="sourceCode" rows="4">if (1) {
+  x = 2 + 3 * 4;
+}</textarea>
+      <button id="generateBtn">Compile & Visualize</button>
+      <div id="errorMessage" class="error-msg hidden"></div>
+    </section>
+
+    <section class="visualizer-grid">
+      <!-- Step 1: Lexer Output -->
+      <div class="panel">
+        <h2>Step 1: Lexer (Tokens)</h2>
+        <p class="helper-text">The string is broken down into labeled tokens.</p>
+        <div id="tokenOutput" class="token-container"></div>
+      </div>
+
+      <!-- Step 2: Parser Output -->
+      <div class="panel">
+        <h2>Step 2: Parser (AST)</h2>
+        <p class="helper-text">The tokens are arranged by grammar rules into a tree.</p>
+        <div id="astOutput" class="tree-container"></div>
+      </div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
